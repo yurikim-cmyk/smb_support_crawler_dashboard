@@ -1,50 +1,37 @@
-# ==========================================
-#      SMB Support Crawler & Dashboard
-#               .gitignore
-# ==========================================
-
-# 1. 가상환경 폴더 (용량이 매우 크므로 업로드 금지)
-python_env/
-venv/
-.venv/
-env/
-ENV/
-
-# 2. 파이썬 바이트코드 및 캐시 파일
+# Python 캐시 파일 및 빌드 산출물
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
 .ipynb_checkpoints/
 
-# 3. 로컬 환경 설정 파일 및 보안 변수 (.env)
+# 가상환경 (Virtual Environments)
+venv/
+.venv/
+env/
+ENV/
+bin/
+lib/
+include/
+
+# 사용자 설정 및 환경 변수 (보안 파일)
 .env
-.env.local
-.env.production
-.env.development
-.env.staging
-
-# 4. 데이터 폴더 내부의 대용량 실집 데이터 (폴더 자체 구조만 유지)
-# 아래 규칙은 data/raw와 data/processed 내부의 csv 및 xlsx 데이터만 제외시킵니다.
-data/raw/*.csv
-data/raw/*.xlsx
-data/processed/*.csv
-data/processed/*.xlsx
-
-# 단, 폴더 구조 추적을 위한 .gitkeep 파일은 예외적으로 Git에 포함
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-
-# 5. IDE 및 에디터 로컬 설정 파일
+.flaskenv
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.swp
 
-# 6. 로컬 운영체제 임시 파일 및 로그
+# 크롤러 수집 및 정제 데이터 파일 (대용량/실시간성 파일 제외)
+# 데이터 파일 자체는 무거우므로 업로드에서 제외하되, 폴더 유지를 위해 .gitkeep은 추적 허용
+data/raw/*.csv
+data/processed/*.csv
+logs/*.log
+
+# 압축 산출물 (패키징 파일)
+*.zip
+*.tar.gz
+*.rar
+
+# OS 특정 시스템 임시 파일
 .DS_Store
 Thumbs.db
-*.log
