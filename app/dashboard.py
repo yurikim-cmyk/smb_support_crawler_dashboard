@@ -5,7 +5,7 @@ from datetime import datetime, date
 
 # 1. 페이지 초기 설정 및 미려한 레이아웃 테마
 st.set_page_config(
-    page_title="SMB 경기 극복 맞춤형 지원사업 매칭 대시보드",
+    page_title="2026년 경제상황별 맞춤형 지원사업",
     page_icon="💼",
     layout="wide",
     initial_sidebar_state="expanded"
